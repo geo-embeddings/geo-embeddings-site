@@ -38,6 +38,7 @@ export default defineConfig({
           { text: "Tooling", link: "/bestpractices/tooling" },
           { text: "Data Provenance", link: "/bestpractices/data-provenance" },
           { text: "Building Trust", link: "/bestpractices/building-trust" },
+          { text: "Benchmarks", link: "/bestpractices/benchmarks" },
         ],
       },
       { text: "Standards", link: "/standards" },
