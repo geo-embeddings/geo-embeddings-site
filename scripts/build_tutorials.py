@@ -49,6 +49,14 @@ def strip_script_tags(markdown: str) -> str:
     return re.sub(r"<script.*?</script>", "", markdown, flags=re.DOTALL)
 
 
+def rewrite_notebook_links(markdown: str) -> str:
+    return re.sub(
+        r"(\]\((?![A-Za-z][A-Za-z0-9+.-]*:)[^)\s]+)\.ipynb(?=[?#)])",
+        r"\1.md",
+        markdown,
+    )
+
+
 def append_generated_css(style_blocks: list[str]) -> None:
     if not style_blocks:
         return
@@ -73,6 +81,7 @@ def render_notebook(notebook_path: Path) -> tuple[str, str]:
     body, resources = exporter.from_notebook_node(notebook)
     body, style_blocks = extract_style_blocks(body)
     body = strip_script_tags(body)
+    body = rewrite_notebook_links(body)
     append_generated_css(style_blocks)
 
     stem = notebook_path.stem
