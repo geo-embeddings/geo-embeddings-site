@@ -11,3 +11,4 @@ This guide provides recommendations for storing, formatting, and sharing geo-emb
 - [Tooling](/bestpractices/tooling) — Libraries for each format
 - [Data Provenance](/bestpractices/data-provenance) — Metadata to include with your data
 - [Building Trust](/bestpractices/building-trust) — Provenance, uncertainty, and limitations for embedding providers
+- [Benchmarks](/bestpractices/benchmarks) — Guidelines for constructing fair, reproducible embedding benchmarks
